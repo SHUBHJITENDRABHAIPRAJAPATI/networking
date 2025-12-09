@@ -138,3 +138,53 @@ Displays all known routes and how the router forwards traffic. It shows static r
 show interfaces trunk
 
 Shows which interfaces are operating as trunk ports and what VLANs are allowed across them. This is helpful when troubleshooting VLAN communication issues
+
+
+
+===============================
+This document provides a quick reference for common commands used in configuring VLANs (Virtual Local Area Networks) on network devices such as switches and routers. VLANs are essential for segmenting networks, improving security, and managing traffic efficiently.
+===============================
+===============================
+===============================
+now,give me a short summary of this file in one sentence.
+This document serves as a quick reference guide for configuring VLANs and basic network settings on routers and switches.
+===============================
+now,
+I am writing easy-to-use VLAN configuration commands.
+
+enable
+configure terminal
+
+! CREATE VLANS with NAMES
+! =============================
+vlan XX
+ name VLAN00XX
+exit
+
+
+you can replace XX and YY with your desired VLAN numbers and VLAN00XX, VLAN00YY with your desired VLAN names.and then,i will continue as per the vlan numbers i have.
+
+! =============================
+! ASSIGN VLANs TO ACCESS PORTS
+! =============================
+interface Fa0/A
+ switchport mode access
+ switchport access vlan XX
+exit
+
+above,you can replace Fa0/A with your desired interface number.just repeat the same for other access ports with different VLANs.
+and for fa0/A,you can replace A with your given port number.and vlan XX with your given  vlan number in the beginging.
+
+! =============================
+! CONFIGURE TRUNK TO ROUTER
+! =============================
+now,configure trunk port to router or other switch as below:
+so,i need to replace Gi0/1 with my desired interface number and XX,YY with my given vlan numbers.
+interface Gi0/1
+ switchport mode trunk
+ switchport trunk allowed vlan XX,YY
+ no shutdown
+exit
+
+thats all for configration of vlans.
+then just use wr to save the configuration.
